@@ -1,0 +1,104 @@
+\doxysection{Modified\+Chaotic\+Hybrid Class Reference}
+\hypertarget{class_modified_chaotic_hybrid}{}\label{class_modified_chaotic_hybrid}\index{ModifiedChaoticHybrid@{ModifiedChaoticHybrid}}
+
+
+Гибридный хаотический генератор  
+
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_modified_chaotic_hybrid_a97d9081f0b5cf1f6f6963050a0d84ea6}{Modified\+Chaotic\+Hybrid}} (uint32\+\_\+t seed=123456789)
+\begin{DoxyCompactList}\small\item\em Конструктор с инициализацией \end{DoxyCompactList}\item 
+uint32\+\_\+t \doxymbox{\hyperlink{class_modified_chaotic_hybrid_ac8bfd5ec47c805bf16bbb88b71cf0cde}{next}} ()
+\begin{DoxyCompactList}\small\item\em Генерация следующего 32-\/битного случайного числа \end{DoxyCompactList}\item 
+vector$<$ int $>$ \doxymbox{\hyperlink{class_modified_chaotic_hybrid_a7ebf2e7287572c3eeec50a69e56cafbf}{generate}} (int size, int min\+\_\+val=0, int max\+\_\+val=5000)
+\begin{DoxyCompactList}\small\item\em Генерация вектора случайных чисел \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Гибридный хаотический генератор 
+
+Комбинирует два хаотических отображения (логистическое и палаточное) с LCG для достижения высокой энтропии и непредсказуемости.\hypertarget{class_modified_chaotic_hybrid_chaos}{}\doxysubsection{\texorpdfstring{Хаотические отображения}{Хаотические отображения}}\label{class_modified_chaotic_hybrid_chaos}
+
+\begin{DoxyItemize}
+\item Логистическое:\+ x\+\_\+\{n+1\} = 3.\+99 \texorpdfstring{$\ast$}{*} x\+\_\+n \texorpdfstring{$\ast$}{*} (1 -\/ x\+\_\+n)
+\item Палаточное:\+ x\+\_\+\{n+1\} = 2 \texorpdfstring{$\ast$}{*} x\+\_\+n при x\+\_\+n \texorpdfstring{$<$}{<} 0.\+5, иначе 2\texorpdfstring{$\ast$}{*}(1-\/x\+\_\+n)
+\item LCG:\+ state = 1664525 \texorpdfstring{$\ast$}{*} state + 1013904223
+\end{DoxyItemize}
+
+\begin{DoxyNote}{Note}
+Коэффициент 3.\+99 обеспечивает хаотический режим 
+\end{DoxyNote}
+
+
+\label{class_modified_chaotic_hybrid_doc-constructors}
+\Hypertarget{class_modified_chaotic_hybrid_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_modified_chaotic_hybrid_a97d9081f0b5cf1f6f6963050a0d84ea6}\index{ModifiedChaoticHybrid@{ModifiedChaoticHybrid}!ModifiedChaoticHybrid@{ModifiedChaoticHybrid}}
+\index{ModifiedChaoticHybrid@{ModifiedChaoticHybrid}!ModifiedChaoticHybrid@{ModifiedChaoticHybrid}}
+\doxysubsubsection{\texorpdfstring{ModifiedChaoticHybrid()}{ModifiedChaoticHybrid()}}
+{\footnotesize\ttfamily \label{class_modified_chaotic_hybrid_a97d9081f0b5cf1f6f6963050a0d84ea6} 
+Modified\+Chaotic\+Hybrid::\+\+Modified\+Chaotic\+Hybrid (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{seed}{ = {\ttfamily 123456789}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Конструктор с инициализацией 
+
+
+\begin{DoxyParams}{Parameters}
+{\em seed} & Начальное значение (по умолчанию 123456789)\\
+\hline
+\end{DoxyParams}
+Инициализация состояний на основе seed и прогрев (200 итераций) для выхода на хаотический режим. 
+
+\label{class_modified_chaotic_hybrid_doc-func-members}
+\Hypertarget{class_modified_chaotic_hybrid_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_modified_chaotic_hybrid_a7ebf2e7287572c3eeec50a69e56cafbf}\index{ModifiedChaoticHybrid@{ModifiedChaoticHybrid}!generate@{generate}}
+\index{generate@{generate}!ModifiedChaoticHybrid@{ModifiedChaoticHybrid}}
+\doxysubsubsection{\texorpdfstring{generate()}{generate()}}
+{\footnotesize\ttfamily \label{class_modified_chaotic_hybrid_a7ebf2e7287572c3eeec50a69e56cafbf} 
+vector$<$ int $>$ Modified\+Chaotic\+Hybrid::\+generate (\begin{DoxyParamCaption}\item[{int}]{size}{, }\item[{int}]{min\+\_\+val}{ = {\ttfamily 0}, }\item[{int}]{max\+\_\+val}{ = {\ttfamily 5000}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Генерация вектора случайных чисел 
+
+
+\begin{DoxyParams}{Parameters}
+{\em size} & Количество чисел \\
+\hline
+{\em min\+\_\+val} & Минимальное значение \\
+\hline
+{\em max\+\_\+val} & Максимальное значение \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+vector$<$int$>$ Вектор случайных чисел 
+\end{DoxyReturn}
+\Hypertarget{class_modified_chaotic_hybrid_ac8bfd5ec47c805bf16bbb88b71cf0cde}\index{ModifiedChaoticHybrid@{ModifiedChaoticHybrid}!next@{next}}
+\index{next@{next}!ModifiedChaoticHybrid@{ModifiedChaoticHybrid}}
+\doxysubsubsection{\texorpdfstring{next()}{next()}}
+{\footnotesize\ttfamily \label{class_modified_chaotic_hybrid_ac8bfd5ec47c805bf16bbb88b71cf0cde} 
+uint32\+\_\+t Modified\+Chaotic\+Hybrid::\+next (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Генерация следующего 32-\/битного случайного числа 
+
+\begin{DoxyReturn}{Returns}
+uint32\+\_\+t Случайное число
+\end{DoxyReturn}
+Шаги генерации:\+
+\begin{DoxyEnumerate}
+\item Обновление логистического отображения
+\item Обновление палаточного отображения
+\item Обновление LCG
+\item Комбинирование хаотических состояний
+\item Интенсивное битовое перемешивание 
+\end{DoxyEnumerate}
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{main_8cpp}{main.\+cpp}}\end{DoxyCompactItemize}

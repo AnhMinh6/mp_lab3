@@ -1,0 +1,169 @@
+\doxysection{Modified\+Blum\+Blum\+Shub Class Reference}
+\hypertarget{class_modified_blum_blum_shub}{}\label{class_modified_blum_blum_shub}\index{ModifiedBlumBlumShub@{ModifiedBlumBlumShub}}
+
+
+Улучшенный генератор Blum Blum Shub (BBS).  
+
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_modified_blum_blum_shub_a1776ce77fb4cecaee0140a24684bfad4}{Modified\+Blum\+Blum\+Shub}} (uint64\+\_\+t seed=123456789)
+\begin{DoxyCompactList}\small\item\em Конструктор с инициализацией seed. \end{DoxyCompactList}\item 
+uint32\+\_\+t \doxymbox{\hyperlink{class_modified_blum_blum_shub_a431afa32ce76b2c37d3a5a988c2848c4}{next}} ()
+\begin{DoxyCompactList}\small\item\em Генерация следующего 32-\/битного случайного числа \end{DoxyCompactList}\item 
+vector$<$ int $>$ \doxymbox{\hyperlink{class_modified_blum_blum_shub_aa782e9fd4e28fdd93bc07e26c44d234a}{generate}} (int size, int min\+\_\+val=0, int max\+\_\+val=5000)
+\begin{DoxyCompactList}\small\item\em Генерация вектора случайных чисел \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\+\_\+\+\_\+uint128\+\_\+t \doxymbox{\hyperlink{class_modified_blum_blum_shub_a44cddf4239cc0a9521aeb249abd022b0}{x}}
+\begin{DoxyCompactList}\small\item\em Текущее состояние (128 бит для безопасности). \end{DoxyCompactList}\item 
+const uint64\+\_\+t \doxymbox{\hyperlink{class_modified_blum_blum_shub_af3c462f65772d7ff38c09559fba89d69}{p}} = 2147483647
+\begin{DoxyCompactList}\small\item\em Простое число p ≡ 3 mod 4. \end{DoxyCompactList}\item 
+const uint64\+\_\+t \doxymbox{\hyperlink{class_modified_blum_blum_shub_aaa3297196ce2cd36c69b08f9b5c2fa66}{q}} = 2147483627
+\begin{DoxyCompactList}\small\item\em Простое число q ≡ 3 mod 4. \end{DoxyCompactList}\item 
+uint64\+\_\+t \doxymbox{\hyperlink{class_modified_blum_blum_shub_a8b7ea85e56b0f9855ca57a65f04fede7}{n}}
+\begin{DoxyCompactList}\small\item\em Модуль n = p \texorpdfstring{$\ast$}{*} q. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Улучшенный генератор Blum Blum Shub (BBS). 
+
+Класс реализует криптографически стойкий генератор BBS на основе возведения в квадрат по модулю n = p \texorpdfstring{$\ast$}{*} q, где p и q -\/ простые числа, сравнимые с 3 по модулю 4.
+
+\begin{DoxyInvariant}{Invariant}
+x взаимно просто с n
+\end{DoxyInvariant}
+\hypertarget{class_modified_blum_blum_shub_security}{}\doxysubsection{\texorpdfstring{Криптографические свойства}{Криптографические свойства}}\label{class_modified_blum_blum_shub_security}
+
+\begin{DoxyItemize}
+\item Стойкость основана на сложности факторизации n
+\item Извлечение 16 бит на итерацию
+\item Дополнительное скремблирование для улучшения распределения
+\end{DoxyItemize}
+
+\begin{DoxyNote}{Note}
+p = 2147483647 (2\texorpdfstring{$^\wedge$}{\string^}31 -\/ 1, простое Мерсенна) 
+
+q = 2147483627 (простое число ≡ 3 mod 4) 
+\end{DoxyNote}
+
+
+\label{class_modified_blum_blum_shub_doc-constructors}
+\Hypertarget{class_modified_blum_blum_shub_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_modified_blum_blum_shub_a1776ce77fb4cecaee0140a24684bfad4}\index{ModifiedBlumBlumShub@{ModifiedBlumBlumShub}!ModifiedBlumBlumShub@{ModifiedBlumBlumShub}}
+\index{ModifiedBlumBlumShub@{ModifiedBlumBlumShub}!ModifiedBlumBlumShub@{ModifiedBlumBlumShub}}
+\doxysubsubsection{\texorpdfstring{ModifiedBlumBlumShub()}{ModifiedBlumBlumShub()}}
+{\footnotesize\ttfamily \label{class_modified_blum_blum_shub_a1776ce77fb4cecaee0140a24684bfad4} 
+Modified\+Blum\+Blum\+Shub::\+\+Modified\+Blum\+Blum\+Shub (\begin{DoxyParamCaption}\item[{uint64\+\_\+t}]{seed}{ = {\ttfamily 123456789}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Конструктор с инициализацией seed. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em seed} & Начальное значение (по умолчанию 123456789)\\
+\hline
+\end{DoxyParams}
+Процесс инициализации:\+
+\begin{DoxyEnumerate}
+\item Вычисление n = p \texorpdfstring{$\ast$}{*} q
+\item Скремблирование seed
+\item Вычисление начального x = seed\texorpdfstring{$^\wedge$}{\string^}2 mod n
+\item Проверка взаимной простоты с p и q
+\item Прогрев генератора (100 итераций) 
+\end{DoxyEnumerate}
+
+\label{class_modified_blum_blum_shub_doc-func-members}
+\Hypertarget{class_modified_blum_blum_shub_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_modified_blum_blum_shub_aa782e9fd4e28fdd93bc07e26c44d234a}\index{ModifiedBlumBlumShub@{ModifiedBlumBlumShub}!generate@{generate}}
+\index{generate@{generate}!ModifiedBlumBlumShub@{ModifiedBlumBlumShub}}
+\doxysubsubsection{\texorpdfstring{generate()}{generate()}}
+{\footnotesize\ttfamily \label{class_modified_blum_blum_shub_aa782e9fd4e28fdd93bc07e26c44d234a} 
+vector$<$ int $>$ Modified\+Blum\+Blum\+Shub::\+generate (\begin{DoxyParamCaption}\item[{int}]{size}{, }\item[{int}]{min\+\_\+val}{ = {\ttfamily 0}, }\item[{int}]{max\+\_\+val}{ = {\ttfamily 5000}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Генерация вектора случайных чисел 
+
+
+\begin{DoxyParams}{Parameters}
+{\em size} & Количество чисел \\
+\hline
+{\em min\+\_\+val} & Минимальное значение \\
+\hline
+{\em max\+\_\+val} & Максимальное значение \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+vector$<$int$>$ Вектор случайных чисел 
+\end{DoxyReturn}
+\Hypertarget{class_modified_blum_blum_shub_a431afa32ce76b2c37d3a5a988c2848c4}\index{ModifiedBlumBlumShub@{ModifiedBlumBlumShub}!next@{next}}
+\index{next@{next}!ModifiedBlumBlumShub@{ModifiedBlumBlumShub}}
+\doxysubsubsection{\texorpdfstring{next()}{next()}}
+{\footnotesize\ttfamily \label{class_modified_blum_blum_shub_a431afa32ce76b2c37d3a5a988c2848c4} 
+uint32\+\_\+t Modified\+Blum\+Blum\+Shub::\+next (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Генерация следующего 32-\/битного случайного числа 
+
+\begin{DoxyReturn}{Returns}
+uint32\+\_\+t Случайное число
+\end{DoxyReturn}
+Извлекается 16 младших битов (по 1 биту на итерацию), затем применяется скремблирование для улучшения распределения.
+
+@complexity O(16) операций возведения в квадрат 
+
+\label{class_modified_blum_blum_shub_doc-variable-members}
+\Hypertarget{class_modified_blum_blum_shub_doc-variable-members}
+\doxysubsection{Field Documentation}
+\Hypertarget{class_modified_blum_blum_shub_a8b7ea85e56b0f9855ca57a65f04fede7}\index{ModifiedBlumBlumShub@{ModifiedBlumBlumShub}!n@{n}}
+\index{n@{n}!ModifiedBlumBlumShub@{ModifiedBlumBlumShub}}
+\doxysubsubsection{\texorpdfstring{n}{n}}
+{\footnotesize\ttfamily \label{class_modified_blum_blum_shub_a8b7ea85e56b0f9855ca57a65f04fede7} 
+uint64\+\_\+t Modified\+Blum\+Blum\+Shub::\+n\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Модуль n = p \texorpdfstring{$\ast$}{*} q. 
+
+\Hypertarget{class_modified_blum_blum_shub_af3c462f65772d7ff38c09559fba89d69}\index{ModifiedBlumBlumShub@{ModifiedBlumBlumShub}!p@{p}}
+\index{p@{p}!ModifiedBlumBlumShub@{ModifiedBlumBlumShub}}
+\doxysubsubsection{\texorpdfstring{p}{p}}
+{\footnotesize\ttfamily \label{class_modified_blum_blum_shub_af3c462f65772d7ff38c09559fba89d69} 
+const uint64\+\_\+t Modified\+Blum\+Blum\+Shub::\+p = 2147483647\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Простое число p ≡ 3 mod 4. 
+
+\Hypertarget{class_modified_blum_blum_shub_aaa3297196ce2cd36c69b08f9b5c2fa66}\index{ModifiedBlumBlumShub@{ModifiedBlumBlumShub}!q@{q}}
+\index{q@{q}!ModifiedBlumBlumShub@{ModifiedBlumBlumShub}}
+\doxysubsubsection{\texorpdfstring{q}{q}}
+{\footnotesize\ttfamily \label{class_modified_blum_blum_shub_aaa3297196ce2cd36c69b08f9b5c2fa66} 
+const uint64\+\_\+t Modified\+Blum\+Blum\+Shub::\+q = 2147483627\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Простое число q ≡ 3 mod 4. 
+
+\Hypertarget{class_modified_blum_blum_shub_a44cddf4239cc0a9521aeb249abd022b0}\index{ModifiedBlumBlumShub@{ModifiedBlumBlumShub}!x@{x}}
+\index{x@{x}!ModifiedBlumBlumShub@{ModifiedBlumBlumShub}}
+\doxysubsubsection{\texorpdfstring{x}{x}}
+{\footnotesize\ttfamily \label{class_modified_blum_blum_shub_a44cddf4239cc0a9521aeb249abd022b0} 
+\+\_\+\+\_\+uint128\+\_\+t Modified\+Blum\+Blum\+Shub::\+x\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Текущее состояние (128 бит для безопасности). 
+
+
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{main_8cpp}{main.\+cpp}}\end{DoxyCompactItemize}

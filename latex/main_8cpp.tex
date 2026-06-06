@@ -1,0 +1,319 @@
+\doxysection{main.\+cpp File Reference}
+\hypertarget{main_8cpp}{}\label{main_8cpp}\index{main.cpp@{main.cpp}}
+
+
+Модифицированные генераторы псевдослучайных чисел  
+
+
+{\ttfamily \+\#include $<$iostream$>$}\newline
+{\ttfamily \+\#include $<$vector$>$}\newline
+{\ttfamily \+\#include $<$random$>$}\newline
+{\ttfamily \+\#include $<$cmath$>$}\newline
+{\ttfamily \+\#include $<$chrono$>$}\newline
+{\ttfamily \+\#include $<$iomanip$>$}\newline
+{\ttfamily \+\#include $<$fstream$>$}\newline
+{\ttfamily \+\#include $<$algorithm$>$}\newline
+{\ttfamily \+\#include $<$numeric$>$}\newline
+{\ttfamily \+\#include $<$map$>$}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{class_modified_l_c_g}{Modified\+LCG}}
+\begin{DoxyCompactList}\small\item\em Генератор LCG с нелинейным преобразованием \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_modified_blum_blum_shub}{Modified\+Blum\+Blum\+Shub}}
+\begin{DoxyCompactList}\small\item\em Улучшенный генератор Blum Blum Shub (BBS). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{class_modified_chaotic_hybrid}{Modified\+Chaotic\+Hybrid}}
+\begin{DoxyCompactList}\small\item\em Гибридный хаотический генератор \end{DoxyCompactList}\item 
+struct \doxymbox{\hyperlink{struct_statistics}{Statistics}}
+\begin{DoxyCompactList}\small\item\em Структура для хранения статистических характеристик выборки \end{DoxyCompactList}\item 
+struct \doxymbox{\hyperlink{struct_chi_square_result}{Chi\+Square\+Result}}
+\begin{DoxyCompactList}\small\item\em Результат проверки по критерию Хи-\/квадрат \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{struct_statistics}{Statistics}} \doxymbox{\hyperlink{main_8cpp_aa7ad5b61480591fa21b1acd518ecd93b}{compute\+\_\+statistics}} (const vector$<$ int $>$ \&data)
+\begin{DoxyCompactList}\small\item\em Вычисление статистических характеристик выборки \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{struct_chi_square_result}{Chi\+Square\+Result}} \doxymbox{\hyperlink{main_8cpp_ae5f529646a3c360e643242474280bca7}{chi\+\_\+square\+\_\+test}} (const vector$<$ int $>$ \&data, int num\+\_\+bins=20)
+\begin{DoxyCompactList}\small\item\em Проверка равномерности распределения критерием Хи-\/квадрат \end{DoxyCompactList}\item 
+double \doxymbox{\hyperlink{main_8cpp_a3875415d74d3aaf6f58d9e58fc061efd}{gammq}} (double a, double x)
+\begin{DoxyCompactList}\small\item\em Вспомогательная функция для гамма-\/распределения \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{main_8cpp_a1017525cea78503bc65030ff872fb8c7}{frequency\+\_\+test}} (const vector$<$ int $>$ \&data)
+\begin{DoxyCompactList}\small\item\em Тест 1:\+ Частотный тест (Monobit). \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{main_8cpp_ac4e520bdcea1b6f3440d944325fe5e70}{block\+\_\+frequency\+\_\+test}} (const vector$<$ int $>$ \&data, int block\+\_\+size=128)
+\begin{DoxyCompactList}\small\item\em Тест 2:\+ Частотный тест внутри блока \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{main_8cpp_a23fb18f8c8dad5ec8e67c7f2a0f0c3af}{runs\+\_\+test\+\_\+nist}} (const vector$<$ int $>$ \&data)
+\begin{DoxyCompactList}\small\item\em Тест 3:\+ Тест серий (Runs test). \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{main_8cpp_ae968128f86ed7c434a308e932f03a2dc}{longest\+\_\+run\+\_\+test}} (const vector$<$ int $>$ \&data)
+\begin{DoxyCompactList}\small\item\em Тест 4:\+ Тест самого длинного блока единиц \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{main_8cpp_ad913c3d4d7b6ec81cc61dbddccd663dd}{correlation\+\_\+test}} (const vector$<$ int $>$ \&data)
+\begin{DoxyCompactList}\small\item\em Тест 5:\+ Тест на отсутствие корреляции \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main_8cpp_a37eb979561b1495e5c136a4fea1356e1}{generate\+\_\+all\+\_\+samples}} ()
+\begin{DoxyCompactList}\small\item\em Генерация всех выборок (пункты 2-\/4 задания). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main_8cpp_ad50230297f944d9a6cfadf1a76d1e9d5}{run\+\_\+nist\+\_\+tests\+\_\+with\+\_\+comparison}} ()
+\begin{DoxyCompactList}\small\item\em Запуск тестов NIST и сравнение с χ²-\/тестом (пункт 5 задания). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main_8cpp_ae3de001f5fdd775aaa9befaba7c8a281}{speed\+\_\+test\+\_\+with\+\_\+export}} ()
+\begin{DoxyCompactList}\small\item\em Тест скорости генерации (пункт 6 задания). \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}} ()
+\begin{DoxyCompactList}\small\item\em Главная функция программы \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main_8cpp_ae512f9a94dc0fd286d2ad308f4a73aef}\label{main_8cpp_ae512f9a94dc0fd286d2ad308f4a73aef} 
+vector$<$ vector$<$ int $>$ $>$ {\bfseries g\+\_\+all\+\_\+samples} \+[3]\+
+\begin{DoxyCompactList}\small\item\em Хранение всех сгенерированных выборок \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Модифицированные генераторы псевдослучайных чисел 
+
+\begin{DoxyAuthor}{Author}
+Студент 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+2026 
+\end{DoxyDate}
+\begin{DoxyVersion}{Version}
+1.\+0
+\end{DoxyVersion}
+\hypertarget{main_8cpp_description}{}\doxysubsection{\texorpdfstring{Описание}{Описание}}\label{main_8cpp_description}
+Программа реализует три модифицированных генератора псевдослучайных чисел:\+
+\begin{DoxyEnumerate}
+\item LCG с нелинейным преобразованием
+\item Улучшенный Blum Blum Shub (BBS)
+\item Гибридный хаотический генератор
+\end{DoxyEnumerate}\hypertarget{main_8cpp_requirements}{}\doxysubsection{\texorpdfstring{Требования к заданию}{Требования к заданию}}\label{main_8cpp_requirements}
+
+\begin{DoxyEnumerate}
+\item Модифицировать три метода генерации псевдослучайных чисел
+\item Получить 20 выборок каждым методом (диапазон 0-\/5000, объём 1000 элементов)
+\item Для каждой выборки посчитать среднее, отклонение и коэффициент вариации
+\item Проверить равномерность распределения критерием Хи-\/квадрат
+\item Проверить случайность 5-\/ю тестами NIST
+\item Засечь время генерации от 1000 до 1 млн элементов 
+\end{DoxyEnumerate}
+
+\label{main_8cpp_doc-func-members}
+\Hypertarget{main_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{main_8cpp_ac4e520bdcea1b6f3440d944325fe5e70}\index{main.cpp@{main.cpp}!block\_frequency\_test@{block\_frequency\_test}}
+\index{block\_frequency\_test@{block\_frequency\_test}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{block\_frequency\_test()}{block\_frequency\_test()}}
+{\footnotesize\ttfamily \label{main_8cpp_ac4e520bdcea1b6f3440d944325fe5e70} 
+bool block\+\_\+frequency\+\_\+test (\begin{DoxyParamCaption}\item[{const vector$<$ int $>$ \&}]{data}{, }\item[{int}]{block\+\_\+size}{ = {\ttfamily 128}}\end{DoxyParamCaption})}
+
+
+
+Тест 2:\+ Частотный тест внутри блока 
+
+
+\begin{DoxyParams}{Parameters}
+{\em data} & Вектор чисел \\
+\hline
+{\em block\+\_\+size} & Размер блока (по умолчанию 128) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+bool Пройден ли тест
+\end{DoxyReturn}
+Проверяет равномерность распределения внутри блоков. \Hypertarget{main_8cpp_ae5f529646a3c360e643242474280bca7}\index{main.cpp@{main.cpp}!chi\_square\_test@{chi\_square\_test}}
+\index{chi\_square\_test@{chi\_square\_test}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{chi\_square\_test()}{chi\_square\_test()}}
+{\footnotesize\ttfamily \label{main_8cpp_ae5f529646a3c360e643242474280bca7} 
+\doxymbox{\hyperlink{struct_chi_square_result}{Chi\+Square\+Result}} chi\+\_\+square\+\_\+test (\begin{DoxyParamCaption}\item[{const vector$<$ int $>$ \&}]{data}{, }\item[{int}]{num\+\_\+bins}{ = {\ttfamily 20}}\end{DoxyParamCaption})}
+
+
+
+Проверка равномерности распределения критерием Хи-\/квадрат 
+
+
+\begin{DoxyParams}{Parameters}
+{\em data} & Вектор чисел \\
+\hline
+{\em num\+\_\+bins} & Количество интервалов (по умолчанию 20) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\doxylink{struct_chi_square_result}{Chi\+Square\+Result} Результат проверки
+\end{DoxyReturn}
+Нулевая гипотеза H0:\+ распределение равномерное Альтернативная гипотеза H1:\+ распределение не равномерное
+
+\begin{DoxyNote}{Note}
+Критическое значение для α=0.\+05:\+ χ²\+\_\+\{19\} ≈ 30.\+14 
+\end{DoxyNote}
+\Hypertarget{main_8cpp_aa7ad5b61480591fa21b1acd518ecd93b}\index{main.cpp@{main.cpp}!compute\_statistics@{compute\_statistics}}
+\index{compute\_statistics@{compute\_statistics}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{compute\_statistics()}{compute\_statistics()}}
+{\footnotesize\ttfamily \label{main_8cpp_aa7ad5b61480591fa21b1acd518ecd93b} 
+\doxymbox{\hyperlink{struct_statistics}{Statistics}} compute\+\_\+statistics (\begin{DoxyParamCaption}\item[{const vector$<$ int $>$ \&}]{data}{}\end{DoxyParamCaption})}
+
+
+
+Вычисление статистических характеристик выборки 
+
+
+\begin{DoxyParams}{Parameters}
+{\em data} & Вектор чисел \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\doxylink{struct_statistics}{Statistics} Структура с вычисленными характеристиками
+\end{DoxyReturn}
+@complexity O(n) \Hypertarget{main_8cpp_ad913c3d4d7b6ec81cc61dbddccd663dd}\index{main.cpp@{main.cpp}!correlation\_test@{correlation\_test}}
+\index{correlation\_test@{correlation\_test}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{correlation\_test()}{correlation\_test()}}
+{\footnotesize\ttfamily \label{main_8cpp_ad913c3d4d7b6ec81cc61dbddccd663dd} 
+bool correlation\+\_\+test (\begin{DoxyParamCaption}\item[{const vector$<$ int $>$ \&}]{data}{}\end{DoxyParamCaption})}
+
+
+
+Тест 5:\+ Тест на отсутствие корреляции 
+
+
+\begin{DoxyParams}{Parameters}
+{\em data} & Вектор чисел \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+bool Пройден ли тест
+\end{DoxyReturn}
+Проверяет автокорреляцию для задержек 1..10. Если максимальная корреляция \texorpdfstring{$>$}{>} 0.\+1, тест не пройден. \Hypertarget{main_8cpp_a1017525cea78503bc65030ff872fb8c7}\index{main.cpp@{main.cpp}!frequency\_test@{frequency\_test}}
+\index{frequency\_test@{frequency\_test}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{frequency\_test()}{frequency\_test()}}
+{\footnotesize\ttfamily \label{main_8cpp_a1017525cea78503bc65030ff872fb8c7} 
+bool frequency\+\_\+test (\begin{DoxyParamCaption}\item[{const vector$<$ int $>$ \&}]{data}{}\end{DoxyParamCaption})}
+
+
+
+Тест 1:\+ Частотный тест (Monobit). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em data} & Вектор чисел \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+bool Пройден ли тест (p-\/value \texorpdfstring{$>$}{>} 0.\+01)
+\end{DoxyReturn}
+Проверяет, близка ли доля единиц к 0.\+5. Нулевая гипотеза:\+ последовательность случайна. \Hypertarget{main_8cpp_a3875415d74d3aaf6f58d9e58fc061efd}\index{main.cpp@{main.cpp}!gammq@{gammq}}
+\index{gammq@{gammq}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{gammq()}{gammq()}}
+{\footnotesize\ttfamily \label{main_8cpp_a3875415d74d3aaf6f58d9e58fc061efd} 
+double gammq (\begin{DoxyParamCaption}\item[{double}]{a}{, }\item[{double}]{x}{}\end{DoxyParamCaption})}
+
+
+
+Вспомогательная функция для гамма-\/распределения 
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & Параметр формы \\
+\hline
+{\em x} & Значение \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+double Значение неполной гамма-\/функции 
+\end{DoxyReturn}
+\Hypertarget{main_8cpp_a37eb979561b1495e5c136a4fea1356e1}\index{main.cpp@{main.cpp}!generate\_all\_samples@{generate\_all\_samples}}
+\index{generate\_all\_samples@{generate\_all\_samples}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{generate\_all\_samples()}{generate\_all\_samples()}}
+{\footnotesize\ttfamily \label{main_8cpp_a37eb979561b1495e5c136a4fea1356e1} 
+void generate\+\_\+all\+\_\+samples (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Генерация всех выборок (пункты 2-\/4 задания). 
+
+Генерирует 20 выборок по 1000 чисел каждым методом, вычисляет статистику и проверяет равномерность χ²-\/тестом.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{out}}  & {\em g\+\_\+all\+\_\+samples} & Глобальный массив с выборками \\
+\hline
+\end{DoxyParams}
+\Hypertarget{main_8cpp_ae968128f86ed7c434a308e932f03a2dc}\index{main.cpp@{main.cpp}!longest\_run\_test@{longest\_run\_test}}
+\index{longest\_run\_test@{longest\_run\_test}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{longest\_run\_test()}{longest\_run\_test()}}
+{\footnotesize\ttfamily \label{main_8cpp_ae968128f86ed7c434a308e932f03a2dc} 
+bool longest\+\_\+run\+\_\+test (\begin{DoxyParamCaption}\item[{const vector$<$ int $>$ \&}]{data}{}\end{DoxyParamCaption})}
+
+
+
+Тест 4:\+ Тест самого длинного блока единиц 
+
+
+\begin{DoxyParams}{Parameters}
+{\em data} & Вектор чисел \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+bool Пройден ли тест
+\end{DoxyReturn}
+Разбивает последовательность на блоки по 8 бит, анализирует распределение максимальных серий единиц. \Hypertarget{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}\index{main.cpp@{main.cpp}!main@{main}}
+\index{main@{main}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4} 
+int main (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Главная функция программы 
+
+\begin{DoxyReturn}{Returns}
+int Код возврата (0 -\/ успех)
+\end{DoxyReturn}
+Последовательность выполнения:\+
+\begin{DoxyEnumerate}
+\item Генерация выборок и статистика (п.2-\/4)
+\item Тесты NIST и сравнение (п.5)
+\item Тест скорости (п.6) 
+\end{DoxyEnumerate}\Hypertarget{main_8cpp_ad50230297f944d9a6cfadf1a76d1e9d5}\index{main.cpp@{main.cpp}!run\_nist\_tests\_with\_comparison@{run\_nist\_tests\_with\_comparison}}
+\index{run\_nist\_tests\_with\_comparison@{run\_nist\_tests\_with\_comparison}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{run\_nist\_tests\_with\_comparison()}{run\_nist\_tests\_with\_comparison()}}
+{\footnotesize\ttfamily \label{main_8cpp_ad50230297f944d9a6cfadf1a76d1e9d5} 
+void run\+\_\+nist\+\_\+tests\+\_\+with\+\_\+comparison (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Запуск тестов NIST и сравнение с χ²-\/тестом (пункт 5 задания). 
+
+Для каждого генератора:\+
+\begin{DoxyItemize}
+\item Проверяет 20 выборок χ²-\/тестом на равномерность
+\item Проверяет 5 выборок 5-\/ю тестами NIST
+\item Сравнивает результаты и делает вывод 
+\end{DoxyItemize}\Hypertarget{main_8cpp_a23fb18f8c8dad5ec8e67c7f2a0f0c3af}\index{main.cpp@{main.cpp}!runs\_test\_nist@{runs\_test\_nist}}
+\index{runs\_test\_nist@{runs\_test\_nist}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{runs\_test\_nist()}{runs\_test\_nist()}}
+{\footnotesize\ttfamily \label{main_8cpp_a23fb18f8c8dad5ec8e67c7f2a0f0c3af} 
+bool runs\+\_\+test\+\_\+nist (\begin{DoxyParamCaption}\item[{const vector$<$ int $>$ \&}]{data}{}\end{DoxyParamCaption})}
+
+
+
+Тест 3:\+ Тест серий (Runs test). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em data} & Вектор чисел \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+bool Пройден ли тест
+\end{DoxyReturn}
+Проверяет количество серий (подряд идущих одинаковых битов). \Hypertarget{main_8cpp_ae3de001f5fdd775aaa9befaba7c8a281}\index{main.cpp@{main.cpp}!speed\_test\_with\_export@{speed\_test\_with\_export}}
+\index{speed\_test\_with\_export@{speed\_test\_with\_export}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{speed\_test\_with\_export()}{speed\_test\_with\_export()}}
+{\footnotesize\ttfamily \label{main_8cpp_ae3de001f5fdd775aaa9befaba7c8a281} 
+void speed\+\_\+test\+\_\+with\+\_\+export (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Тест скорости генерации (пункт 6 задания). 
+
+Измеряет время генерации для размеров от 1000 до 1 000 000 элементов. Результаты сохраняются в CSV файл для построения графиков.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{out}}  & {\em speed\+\_\+results.\+csv} & Файл с результатами измерений \\
+\hline
+\end{DoxyParams}

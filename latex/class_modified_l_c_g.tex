@@ -1,0 +1,106 @@
+\doxysection{Modified\+LCG Class Reference}
+\hypertarget{class_modified_l_c_g}{}\label{class_modified_l_c_g}\index{ModifiedLCG@{ModifiedLCG}}
+
+
+Генератор LCG с нелинейным преобразованием  
+
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_modified_l_c_g_ad8510389c7913f03b64cede499f24321}{Modified\+LCG}} (uint64\+\_\+t seed=123456789)
+\begin{DoxyCompactList}\small\item\em Конструктор с заданием начального seed. \end{DoxyCompactList}\item 
+uint32\+\_\+t \doxymbox{\hyperlink{class_modified_l_c_g_acc48d2944baeea2b1736bea820e84a81}{next}} ()
+\begin{DoxyCompactList}\small\item\em Генерация следующего 32-\/битного случайного числа \end{DoxyCompactList}\item 
+vector$<$ int $>$ \doxymbox{\hyperlink{class_modified_l_c_g_a35abc49520d64fe26a3e77c4a51d1027}{generate}} (int size, int min\+\_\+val=0, int max\+\_\+val=5000)
+\begin{DoxyCompactList}\small\item\em Генерация вектора случайных чисел \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Генератор LCG с нелинейным преобразованием 
+
+Класс реализует линейный конгруэнтный генератор (LCG) с периодом 2\texorpdfstring{$^\wedge$}{\string^}64 и дополнительным нелинейным скремблированием битов для улучшения случайности выходной последовательности.
+
+\begin{DoxyInvariant}{Invariant}
+state != 0
+\end{DoxyInvariant}
+\hypertarget{class_modified_l_c_g_algorithm}{}\doxysubsection{\texorpdfstring{Алгоритм работы}{Алгоритм работы}}\label{class_modified_l_c_g_algorithm}
+
+\begin{DoxyEnumerate}
+\item Линейный конгруэнтный метод:\+ state = a \texorpdfstring{$\ast$}{*} state + c
+\item Извлечение старших битов:\+ x = (state \texorpdfstring{$>$}{>}\texorpdfstring{$>$}{>} 32) \texorpdfstring{$^\wedge$}{\string^} (state \texorpdfstring{$>$}{>}\texorpdfstring{$>$}{>} 16)
+\item Нелинейное преобразование:\+ x = x \texorpdfstring{$\ast$}{*} (x + 1) \texorpdfstring{$^\wedge$}{\string^} (x \texorpdfstring{$>$}{>}\texorpdfstring{$>$}{>} 8)
+\item Битовое перемешивание:\+ (x \texorpdfstring{$<$}{<}\texorpdfstring{$<$}{<} 13) \texorpdfstring{$^\wedge$}{\string^} (x \texorpdfstring{$>$}{>}\texorpdfstring{$>$}{>} 19)
+\item Финальное скремблирование:\+ x \texorpdfstring{$^\wedge$}{\string^}= (x \texorpdfstring{$>$}{>}\texorpdfstring{$>$}{>} 6)
+\end{DoxyEnumerate}
+
+\begin{DoxyNote}{Note}
+Параметры LCG:\+ a = 6364136223846793005, c = 1 
+
+Теоретический период:\+ 2\texorpdfstring{$^\wedge$}{\string^}64 
+\end{DoxyNote}
+
+
+\label{class_modified_l_c_g_doc-constructors}
+\Hypertarget{class_modified_l_c_g_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_modified_l_c_g_ad8510389c7913f03b64cede499f24321}\index{ModifiedLCG@{ModifiedLCG}!ModifiedLCG@{ModifiedLCG}}
+\index{ModifiedLCG@{ModifiedLCG}!ModifiedLCG@{ModifiedLCG}}
+\doxysubsubsection{\texorpdfstring{ModifiedLCG()}{ModifiedLCG()}}
+{\footnotesize\ttfamily \label{class_modified_l_c_g_ad8510389c7913f03b64cede499f24321} 
+Modified\+LCG::\+\+Modified\+LCG (\begin{DoxyParamCaption}\item[{uint64\+\_\+t}]{seed}{ = {\ttfamily 123456789}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Конструктор с заданием начального seed. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em seed} & Начальное значение (по умолчанию 123456789) \\
+\hline
+\end{DoxyParams}
+
+
+\label{class_modified_l_c_g_doc-func-members}
+\Hypertarget{class_modified_l_c_g_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_modified_l_c_g_a35abc49520d64fe26a3e77c4a51d1027}\index{ModifiedLCG@{ModifiedLCG}!generate@{generate}}
+\index{generate@{generate}!ModifiedLCG@{ModifiedLCG}}
+\doxysubsubsection{\texorpdfstring{generate()}{generate()}}
+{\footnotesize\ttfamily \label{class_modified_l_c_g_a35abc49520d64fe26a3e77c4a51d1027} 
+vector$<$ int $>$ Modified\+LCG::\+generate (\begin{DoxyParamCaption}\item[{int}]{size}{, }\item[{int}]{min\+\_\+val}{ = {\ttfamily 0}, }\item[{int}]{max\+\_\+val}{ = {\ttfamily 5000}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Генерация вектора случайных чисел 
+
+
+\begin{DoxyParams}{Parameters}
+{\em size} & Количество чисел для генерации \\
+\hline
+{\em min\+\_\+val} & Минимальное значение (по умолчанию 0) \\
+\hline
+{\em max\+\_\+val} & Максимальное значение (по умолчанию 5000) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+vector$<$int$>$ Вектор случайных чисел
+\end{DoxyReturn}
+@complexity O(size) \Hypertarget{class_modified_l_c_g_acc48d2944baeea2b1736bea820e84a81}\index{ModifiedLCG@{ModifiedLCG}!next@{next}}
+\index{next@{next}!ModifiedLCG@{ModifiedLCG}}
+\doxysubsubsection{\texorpdfstring{next()}{next()}}
+{\footnotesize\ttfamily \label{class_modified_l_c_g_acc48d2944baeea2b1736bea820e84a81} 
+uint32\+\_\+t Modified\+LCG::\+next (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Генерация следующего 32-\/битного случайного числа 
+
+\begin{DoxyReturn}{Returns}
+uint32\+\_\+t Случайное число в диапазоне \+[0, 2\texorpdfstring{$^\wedge$}{\string^}32-\/1]\+
+\end{DoxyReturn}
+@complexity O(1) 
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{main_8cpp}{main.\+cpp}}\end{DoxyCompactItemize}
